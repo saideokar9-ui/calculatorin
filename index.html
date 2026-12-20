@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CalculatorIn — All-in-One Online Calculators</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 24px; }
+    main { max-width: 720px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 12px; border: 1px solid #e2e8f0; }
+    h1 { margin-top: 0; font-size: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 16px; }
+    .card { padding: 16px; border: 1px solid #e2e8f0; border-radius: 10px; background: #f8fafc; }
+    input { width: 100%; padding: 8px; margin: 6px 0 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; }
+    button { background: #0f172a; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; }
+    .out { margin-top: 10px; font-weight: 600; font-size: 14px; }
+    footer { margin-top: 32px; text-align: center; font-size: 13px; color: #475569; }
+    footer a { color: #2563eb; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>CalculatorIn</h1>
+    <p>Fast, free, client-side calculators.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Percentage Calculator</h3>
+        <input id="pct" type="number" placeholder="Percent (e.g. 15)" />
+        <input id="val" type="number" placeholder="Of value (e.g. 200)" />
+        <button onclick="calcPct()">Calculate</button>
+        <div id="pctOut" class="out"></div>
+      </div>
+      <div class="card">
+        <h3>Age Calculator</h3>
+        <input id="dob" type="date" />
+        <button onclick="calcAge()">Calculate</button>
+        <div id="ageOut" class="out"></div>
+      </div>
+      <div class="card">
+        <h3>BMI Calculator</h3>
+        <input id="wt" type="number" placeholder="Weight (kg)" />
+        <input id="ht" type="number" placeholder="Height (cm)" />
+        <button onclick="calcBmi()">Calculate</button>
+        <div id="bmiOut" class="out"></div>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <p>&copy; 2026 CalculatorIn</p>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:8px;font-size:13px;">
+      <a href="https://examresizer.saideokar9.workers.dev" target="_blank" rel="noopener noreferrer">ExamSnap (Photo &amp; Signature Resizer)</a>
+      <a href="https://pagemint-bay.vercel.app" target="_blank" rel="noopener noreferrer">PageMint (PDF Tools)</a>
+      <a href="https://bharatsahay.vercel.app" target="_blank" rel="noopener noreferrer">BharatSahay (Govt Schemes)</a>
+    </div>
+  </footer>
+  <script>
+    function calcPct() {
+      const p = parseFloat(document.getElementById('pct').value);
+      const v = parseFloat(document.getElementById('val').value);
+      document.getElementById('pctOut').textContent = (isNaN(p) || isNaN(v)) ? 'Enter both numbers' : ((p / 100) * v).toFixed(2);
+    }
+    function calcAge() {
+      const d = document.getElementById('dob').value;
+      if (!d) return document.getElementById('ageOut').textContent = 'Select a date';
+      const diff = Date.now() - new Date(d).getTime();
+      document.getElementById('ageOut').textContent = Math.floor(diff / 31557600000) + ' years old';
+    }
+    function calcBmi() {
+      const w = parseFloat(document.getElementById('wt').value);
+      const h = parseFloat(document.getElementById('ht').value) / 100;
+      document.getElementById('bmiOut').textContent = (!w || !h) ? 'Enter weight & height' : 'BMI: ' + (w / (h * h)).toFixed(1);
+    }
+  </script>
+</body>
+</html>
